@@ -1,0 +1,129 @@
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #020617;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 40px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+
+.login-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.login-header h1 {
+    margin-bottom: 30px;
+    color: #f8fafc;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.login-header h1 span {
+    color: #22d3ee;
+}
+
+.login-header h2 {
+    color: #f8fafc;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.login-header p {
+    margin-top: 9px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.login-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.login-form-group label {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    color: #f8fafc;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.login-form-group input::placeholder {
+    color: #64748b;
+}
+
+.login-form-group input:focus {
+    border-color: #22d3ee;
+}
+
+.login-error {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login-submit {
+    width: 100%;
+    height: 48px;
+    margin-top: 5px;
+    color: #020617;
+    background: #22d3ee;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+    background: #67e8f9;
+    transform: translateY(-2px);
+}
+
+.login-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-footer {
+    margin-top: 30px;
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+}

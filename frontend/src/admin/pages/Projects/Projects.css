@@ -1,0 +1,183 @@
+
+.admin-projects-page {
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* Header */
+.admin-projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-projects-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px;
+}
+
+.admin-projects-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.admin-projects-header button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.admin-projects-header button:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* Projects Grid */
+.admin-projects-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Project Card */
+.admin-project-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.25s ease;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.admin-project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: #f1f5f9;
+}
+
+/* Card Content */
+.admin-project-card > div {
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.admin-project-card h3 {
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.admin-project-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+/* Project Date */
+.admin-project-card span {
+    display: inline-block;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Technologies */
+.admin-project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.admin-project-technologies span {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.admin-project-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.admin-project-actions button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Edit Button */
+.admin-project-actions button:first-child {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.admin-project-actions button:first-child:hover {
+    background: #e0e7ff;
+}
+
+/* Delete Button */
+.admin-project-actions button:last-child {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.admin-project-actions button:last-child:hover {
+    background: #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .admin-projects-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-projects-header button {
+        width: 100%;
+    }
+
+    .admin-projects-list {
+        grid-template-columns: 1fr;
+    }
+}

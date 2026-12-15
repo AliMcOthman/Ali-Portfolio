@@ -1,35 +1,40 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+
+import Home from './pages/Home/Home.jsx';
+import ProjectDetails from './pages/ProjectDetails/ProjectDetails.jsx';
+
+import AdminLayout from './admin/layout/AdminLayout.jsx';
+import Dashboard from './admin/pages/Dashboard.jsx';
+import Login from './admin/pages/Login/Login.jsx';
+import ProtectedRoute from "./admin/components/ProtectedRoute.jsx";
+
 import './App.css';
+import Projects from "./admin/pages/Projects/Projects.jsx";
+import Skills from "./admin/pages/Skills/Skills.jsx";
 
 function App() {
-  return (
-      <main className="app">
-        <nav className="navbar">
-          <a href="#" className="logo">Ali.</a>
+    return (
+        <Routes>
+            {/* Public Pages */}
+            <Route path="/" element={<Home />} />
+            <Route path="/projects/:slug" element={<ProjectDetails />} />
 
-          <div className="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </nav>
+            {/* Admin Login */}
+            <Route path="/admin/login" element={<Login />} />
 
-        <section className="hero" id="home">
-          <p className="intro">Hello, I'm</p>
-          <h1>Ali Al-Ali</h1>
-          <h2>Full-Stack Web Developer</h2>
-          <p className="description">
-            I build modern web applications using Laravel, React and modern web technologies.
-          </p>
+            {/* Protected Admin Pages */}
+            <Route element={<ProtectedRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<Dashboard />} />
+                    <Route path="projects" element={<Projects />} />
+                    <Route path="skills" element={<Skills />} />
+                </Route>
+            </Route>
 
-          <div className="hero-buttons">
-            <a href="#projects" className="btn primary">View Projects</a>
-            <a href="#contact" className="btn secondary">Contact Me</a>
-          </div>
-        </section>
-      </main>
-  );
+            {/* Redirect unknown routes */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+    );
 }
 
 export default App;

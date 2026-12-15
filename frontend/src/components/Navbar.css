@@ -1,0 +1,128 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navbar-container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.navbar-logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.navbar-logo span {
+    color: #22d3ee;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.navbar-links a,
+.navbar-mobile a {
+    padding: 10px 16px;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-mobile a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-cta,
+.navbar-mobile-cta {
+    padding: 12px 24px;
+    color: #020617 !important;
+    background: #22d3ee;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.navbar-cta:hover,
+.navbar-mobile-cta:hover {
+    background: #67e8f9;
+    transform: translateY(-2px);
+}
+
+.navbar-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.navbar-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.navbar-mobile {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .navbar-container {
+        width: 90%;
+    }
+
+    .navbar-links,
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px 5%;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .navbar-mobile a {
+        padding: 14px 16px;
+    }
+
+    .navbar-mobile-cta {
+        margin-top: 8px;
+        text-align: center;
+    }
+}

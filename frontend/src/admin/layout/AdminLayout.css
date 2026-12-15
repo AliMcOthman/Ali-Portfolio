@@ -1,0 +1,88 @@
+
+.admin-layout {
+    min-height: 100vh;
+    background: #020617;
+}
+
+/* Main Area */
+
+.admin-main {
+    min-height: 100vh;
+    margin-left: 270px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content Area */
+
+.admin-content {
+    flex: 1;
+    width: 100%;
+    padding: 35px;
+    color: #f8fafc;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 220px;
+    }
+
+    .admin-main {
+        margin-left: 220px;
+    }
+
+    .admin-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-sidebar {
+        width: 70px;
+        padding: 25px 10px;
+    }
+
+    .admin-sidebar-brand {
+        padding: 0 0 25px;
+        text-align: center;
+    }
+
+    .admin-sidebar-brand h2 {
+        font-size: 22px;
+    }
+
+    .admin-sidebar-brand p,
+    .admin-sidebar-heading,
+    .admin-sidebar-link > span:last-child,
+    .admin-sidebar-footer p,
+    .admin-logout-button {
+        display: none;
+    }
+
+    .admin-sidebar-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .admin-main {
+        margin-left: 70px;
+    }
+
+    .admin-header {
+        padding: 18px 15px;
+    }
+
+    .admin-header-user {
+        gap: 8px;
+    }
+
+    .admin-user-info {
+        display: none;
+    }
+
+    .admin-content {
+        padding: 20px 15px;
+    }
+}

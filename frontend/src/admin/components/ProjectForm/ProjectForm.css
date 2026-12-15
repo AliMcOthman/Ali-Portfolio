@@ -1,0 +1,169 @@
+
+.project-form-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.project-form-container {
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.project-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.project-form-header h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 23px;
+}
+
+.project-form-header button {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.project-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.project-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.project-form-group input,
+.project-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.project-form-group input:focus,
+.project-form-group textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.project-form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.project-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.project-form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 25px;
+}
+
+.project-form-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+.project-form-checkbox label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.project-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.project-form-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.project-form-actions button:first-child {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.project-form-actions button:first-child:hover {
+    background: #e2e8f0;
+}
+
+.project-form-actions button:last-child {
+    background: #4f46e5;
+    color: white;
+}
+
+.project-form-actions button:last-child:hover {
+    background: #4338ca;
+}
+
+@media (max-width: 600px) {
+    .project-form-container {
+        padding: 20px;
+    }
+
+    .project-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .project-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .project-form-actions button {
+        width: 100%;
+    }
+}
