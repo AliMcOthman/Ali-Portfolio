@@ -24,4 +24,34 @@ class MessageController extends Controller
             'data' => $message,
         ], 201);
     }
+
+
+    public function adminIndex()
+    {
+        $messages = Message::orderByDesc('created_at')->get();
+
+        return response()->json($messages);
+    }
+
+    public function markAsRead(Message $message)
+    {
+        $message->update([
+            'is_read' => true,
+        ]);
+
+        return response()->json([
+            'message' => 'Message marked as read.',
+            'data' => $message,
+        ]);
+    }
+
+    public function destroy(Message $message)
+    {
+        $message->delete();
+
+        return response()->json([
+            'message' => 'Message deleted successfully.',
+        ]);
+    }
+
 }

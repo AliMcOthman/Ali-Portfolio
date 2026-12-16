@@ -35,6 +35,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
+
+    // Admin Projects
     Route::post('/projects/{project}/image', [ProjectController::class, 'uploadImage']);
 
     Route::get('/admin/projects', [ProjectController::class, 'adminIndex']);
@@ -46,7 +48,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::put('/admin/projects/{project}', [ProjectController::class, 'update']);
 
 
-// Admin Skills
+    // Admin Skills
     Route::get('/admin/skills', [SkillController::class, 'adminIndex']);
 
     Route::post('/admin/skills', [SkillController::class, 'store']);
@@ -55,5 +57,41 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::delete('/admin/skills/{skill}', [SkillController::class, 'destroy']);
 
+
+    // Admin Education
+    Route::get('/admin/education', [EducationController::class, 'adminIndex']);
+
+    Route::post('/admin/education', [EducationController::class, 'store']);
+
+    Route::put('/admin/education/{education}', [EducationController::class, 'update']);
+
+    Route::delete('/admin/education/{education}', [EducationController::class, 'destroy']);
+
+
+    // Admin Experiences
+    Route::get('/admin/experiences', [ExperienceController::class, 'adminIndex']);
+
+    Route::post('/admin/experiences', [ExperienceController::class, 'store']);
+
+    Route::put('/admin/experiences/{experience}', [ExperienceController::class, 'update']);
+
+    Route::delete('/admin/experiences/{experience}', [ExperienceController::class, 'destroy']);
+
+    // Admin Personal Info
+
+    Route::get('/admin/personal-info', [PersonalInfoController::class, 'adminIndex']);
+
+    Route::put('/admin/personal-info', [PersonalInfoController::class, 'update']);
+
+    Route::post('/admin/personal-info/profile-image', [PersonalInfoController::class, 'uploadProfileImage']);
+
+    Route::post('/admin/personal-info/cv', [PersonalInfoController::class, 'uploadCv']);
+
+    // Admin Messages
+    Route::get('/admin/messages', [MessageController::class, 'adminIndex']);
+
+    Route::put('/admin/messages/{message}/read', [MessageController::class, 'markAsRead']);
+
+    Route::delete('/admin/messages/{message}', [MessageController::class, 'destroy']);
 
 });
