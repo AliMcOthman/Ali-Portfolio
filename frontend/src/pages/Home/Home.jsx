@@ -169,6 +169,7 @@ function Home() {
                             </div>
                         )}
 
+
                         <div className="hero-actions">
                             <a href="#projects" className="button button-primary">
                                 Explore My Work <span>↗</span>
@@ -177,7 +178,24 @@ function Home() {
                             <a href="#contact" className="button button-outline">
                                 Contact Me
                             </a>
+
+                            {personalInfo?.cv_url && (
+                                <a
+                                    href={
+                                        personalInfo.cv_url.startsWith('http')
+                                            ? personalInfo.cv_url
+                                            : `/storage/${personalInfo.cv_url}`
+                                    }
+                                    className="button button-outline"
+                                    download
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Download CV ↓
+                                </a>
+                            )}
                         </div>
+
 
                         {(personalInfo?.github_url || personalInfo?.linkedin_url) && (
                             <div className="hero-socials">
@@ -208,10 +226,18 @@ function Home() {
                         <div className="hero-image-glow"></div>
 
                         <div className="hero-image-card">
+
                             <img
-                                src="/images/profile.jpg"
+                                src={
+                                    personalInfo?.profile_image
+                                        ? personalInfo.profile_image.startsWith('http')
+                                            ? personalInfo.profile_image
+                                            : `/storage/${personalInfo.profile_image}`
+                                        : '/images/profile.jpg'
+                                }
                                 alt={personalInfo?.name || 'Profile'}
                             />
+
 
                             <div className="hero-image-caption">
                                 <span className="caption-icon">⌘</span>
@@ -668,7 +694,11 @@ function Home() {
                         All rights reserved.
                     </p>
 
-                    <a href="#home">Back to top ↑</a>
+                    <div className="footer-links">
+                        <a href="#home">Back to top ↑</a>
+
+
+                    </div>
                 </PageContainer>
             </footer>
         </main>

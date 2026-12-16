@@ -92,6 +92,11 @@ function Login() {
                     </button>
 
                 </form>
+                <div className="login-website-link">
+                    <a href="/">
+                        ← Back to Website
+                    </a>
+                </div>
 
                 <div className="login-footer">
                     © 2026 Ali Portfolio

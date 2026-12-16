@@ -1,0 +1,116 @@
+
+.experience-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 30px;
+}
+
+.experience-form h2 {
+    margin: 0 0 25px;
+    color: #1f2937;
+    font-size: 22px;
+}
+
+.experience-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.experience-form label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.experience-form input:not([type="checkbox"]),
+.experience-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.experience-form input:focus,
+.experience-form textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.experience-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.experience-form .checkbox-group {
+    display: block;
+}
+
+.experience-form .checkbox-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.experience-form .checkbox-group input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+.experience-form .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.experience-form .form-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.experience-form .form-actions button[type="submit"] {
+    background: #4f46e5;
+    color: white;
+}
+
+.experience-form .form-actions button[type="submit"]:hover {
+    background: #4338ca;
+}
+
+.experience-form .form-actions button[type="button"] {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.experience-form .form-actions button[type="button"]:hover {
+    background: #d1d5db;
+}
+
+@media (max-width: 600px) {
+    .experience-form {
+        padding: 20px;
+    }
+
+    .experience-form .form-actions {
+        flex-direction: column;
+    }
+
+    .experience-form .form-actions button {
+        width: 100%;
+    }
+}

@@ -6,6 +6,7 @@
 .admin-skills-page {
     width: 100%;
     padding: 10px 0;
+    color: #e2e8f0;
 }
 
 /* Header */
@@ -22,12 +23,12 @@
     margin: 0 0 8px;
     font-size: 28px;
     font-weight: 700;
-    color: #1e293b;
+    color: #e2e8f0;
 }
 
 .admin-skills-header p {
     margin: 0;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 14px;
 }
 
@@ -37,7 +38,7 @@
     border: none;
     border-radius: 7px;
     padding: 11px 20px;
-    background: #2563eb;
+    background: #0891b2;
     color: #ffffff;
     cursor: pointer;
     font-size: 14px;
@@ -46,43 +47,43 @@
 }
 
 .add-skill-btn:hover {
-    background: #1d4ed8;
+    background: #0e7490;
 }
 
 /* Skills List */
 
 .admin-skills-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
 }
 
 /* Skill Card */
 
 .admin-skill-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #0f172a;
+    border: 1px solid #1e293b;
     border-radius: 12px;
-    padding: 22px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .admin-skill-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
 }
 
 .admin-skill-card h3 {
-    margin: 0 0 14px;
-    color: #1e293b;
-    font-size: 18px;
+    margin: 0 0 16px;
+    color: #e2e8f0;
+    font-size: 19px;
     font-weight: 700;
 }
 
 .admin-skill-card p {
-    margin: 8px 0 0;
-    color: #64748b;
+    margin: 10px 0 0;
+    color: #94a3b8;
     font-size: 14px;
 }
 
@@ -90,9 +91,10 @@
 
 .admin-skill-card p:first-of-type {
     display: inline-block;
-    padding: 5px 10px;
-    background: #eff6ff;
-    color: #2563eb;
+    padding: 6px 12px;
+    background: rgba(8, 145, 178, 0.15);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.2);
     border-radius: 6px;
     font-size: 12px;
     font-weight: 600;
@@ -101,9 +103,9 @@
 /* Level */
 
 .admin-skill-card p:last-of-type {
-    margin-top: 12px;
+    margin-top: 14px;
     font-weight: 600;
-    color: #475569;
+    color: #cbd5e1;
 }
 
 /* Skill Actions */
@@ -111,8 +113,8 @@
 .skill-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 18px;
+    gap: 12px;
+    margin-top: 24px;
 }
 
 /* Edit and Delete Buttons */
@@ -120,7 +122,7 @@
 .edit-skill-btn,
 .delete-skill-btn {
     flex: 1;
-    height: 38px;
+    height: 40px;
     padding: 0 18px;
     border: none;
     border-radius: 7px;
@@ -131,29 +133,31 @@
 }
 
 .edit-skill-btn {
-    background: #2563eb;
-    color: #ffffff;
+    background: rgba(8, 145, 178, 0.15);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.2);
 }
 
 .edit-skill-btn:hover {
-    background: #1d4ed8;
+    background: rgba(8, 145, 178, 0.3);
 }
 
 .delete-skill-btn {
-    background: #dc2626;
-    color: #ffffff;
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.2);
 }
 
 .delete-skill-btn:hover {
-    background: #b91c1c;
+    background: rgba(220, 38, 38, 0.25);
 }
 
 /* Success Message */
 
-.success-message {
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
+.admin-skills-page .success-message {
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.25);
     padding: 14px 18px;
     border-radius: 8px;
     margin-bottom: 20px;
@@ -164,14 +168,14 @@
 /* Error Message */
 
 .admin-skills-page .error-message {
-    color: #dc2626;
+    color: #fca5a5;
     margin-bottom: 15px;
 }
 
 /* Loading and Empty States */
 
 .admin-skills-page > p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 15px;
 }
 
@@ -194,7 +198,7 @@
 
 @media (max-width: 480px) {
     .admin-skill-card {
-        padding: 18px;
+        padding: 22px;
     }
 
     .skill-actions {

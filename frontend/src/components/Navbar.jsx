@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Navbar.css';
+import {Link} from "react-router-dom";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -19,6 +20,7 @@ function Navbar() {
                     Ali<span>.</span>
                 </a>
 
+
                 <div className="navbar-links">
                     {navLinks.map((link) => (
                         <a key={link.label} href={link.href}>
@@ -27,9 +29,20 @@ function Navbar() {
                     ))}
                 </div>
 
-                <a href="#contact" className="navbar-cta">
-                    Let's Talk
-                </a>
+                <div  className="navbar-actions">
+                    <a href="#contact" className="navbar-cta">
+                        Let's Talk
+                    </a>
+                    <Link
+                        to="/admin/login"
+                        className="nav-admin-link"
+                        title="Admin"
+                        aria-label="Admin"
+                    >
+                        ⚙
+                    </Link>
+
+                </div>
 
                 <button
                     type="button"
@@ -48,6 +61,8 @@ function Navbar() {
                         </svg>
                     )}
                 </button>
+
+
             </nav>
 
             {menuOpen && (

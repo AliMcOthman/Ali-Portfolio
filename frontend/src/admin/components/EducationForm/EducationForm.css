@@ -1,0 +1,97 @@
+.education-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 30px;
+}
+
+.education-form h2 {
+    margin: 0 0 25px;
+    color: #1f2937;
+    font-size: 22px;
+}
+
+.education-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.education-form label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.education-form input,
+.education-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.education-form input:focus,
+.education-form textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.education-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.education-form .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.education-form .form-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.education-form .form-actions button[type="submit"] {
+    background: #4f46e5;
+    color: white;
+}
+
+.education-form .form-actions button[type="submit"]:hover {
+    background: #4338ca;
+}
+
+.education-form .form-actions button[type="button"] {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.education-form .form-actions button[type="button"]:hover {
+    background: #d1d5db;
+}
+
+@media (max-width: 600px) {
+    .education-form {
+        padding: 20px;
+    }
+
+    .education-form .form-actions {
+        flex-direction: column;
+    }
+
+    .education-form .form-actions button {
+        width: 100%;
+    }
+}

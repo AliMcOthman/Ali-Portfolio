@@ -1,7 +1,7 @@
-
 .admin-projects-page {
     width: 100%;
     padding: 10px 0;
+    color: #e2e8f0;
 }
 
 /* Header */
@@ -16,18 +16,18 @@
 .admin-projects-header h2 {
     font-size: 26px;
     font-weight: 700;
-    color: #1e293b;
+    color: #e2e8f0;
     margin: 0 0 8px;
 }
 
 .admin-projects-header p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 14px;
     margin: 0;
 }
 
 .admin-projects-header button {
-    background: #4f46e5;
+    background: #0891b2;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -39,7 +39,7 @@
 }
 
 .admin-projects-header button:hover {
-    background: #4338ca;
+    background: #0e7490;
     transform: translateY(-2px);
 }
 
@@ -53,8 +53,8 @@
 
 /* Project Card */
 .admin-project-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #0f172a;
+    border: 1px solid #1e293b;
     border-radius: 12px;
     overflow: hidden;
     transition: 0.25s ease;
@@ -65,7 +65,7 @@
 
 .admin-project-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 .admin-project-card img {
@@ -73,7 +73,7 @@
     height: 180px;
     object-fit: cover;
     display: block;
-    background: #f1f5f9;
+    background: #1e293b;
 }
 
 /* Card Content */
@@ -86,14 +86,14 @@
 }
 
 .admin-project-card h3 {
-    color: #1e293b;
+    color: #e2e8f0;
     font-size: 17px;
     font-weight: 700;
     margin: 0 0 10px;
 }
 
 .admin-project-card p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 13px;
     line-height: 1.6;
     margin: 0 0 14px;
@@ -102,8 +102,8 @@
 /* Project Date */
 .admin-project-card span {
     display: inline-block;
-    color: #4f46e5;
-    background: #eef2ff;
+    color: #22d3ee;
+    background: rgba(34, 211, 238, 0.1);
     padding: 5px 10px;
     border-radius: 6px;
     font-size: 12px;
@@ -119,8 +119,8 @@
 }
 
 .admin-project-technologies span {
-    background: #f1f5f9;
-    color: #475569;
+    background: #1e293b;
+    color: #cbd5e1;
     padding: 5px 9px;
     border-radius: 5px;
     font-size: 11px;
@@ -148,22 +148,22 @@
 
 /* Edit Button */
 .admin-project-actions button:first-child {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: rgba(34, 211, 238, 0.1);
+    color: #22d3ee;
 }
 
 .admin-project-actions button:first-child:hover {
-    background: #e0e7ff;
+    background: rgba(34, 211, 238, 0.2);
 }
 
 /* Delete Button */
 .admin-project-actions button:last-child {
-    background: #fee2e2;
-    color: #dc2626;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
 }
 
 .admin-project-actions button:last-child:hover {
-    background: #fecaca;
+    background: rgba(239, 68, 68, 0.2);
 }
 
 /* Responsive */

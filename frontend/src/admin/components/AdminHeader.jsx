@@ -1,3 +1,4 @@
+
 import './AdminHeader.css';
 
 function AdminHeader() {
@@ -9,6 +10,15 @@ function AdminHeader() {
             </div>
 
             <div className="admin-header-user">
+                <a
+                    href="/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="admin-view-website"
+                >
+                    View Website ↗
+                </a>
+
                 <div className="admin-user-avatar">
                     A
                 </div>

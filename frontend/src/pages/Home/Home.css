@@ -1310,3 +1310,36 @@
     font-size: 14px;
     line-height: 1.6;
 }
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: #64748b;
+    font-size: 17px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.admin-login-link:hover {
+    color: #22d3ee;
+    border-color: #1e293b;
+    background: #0f172a;
+    transform: rotate(45deg);
+}
+
+@media (max-width: 600px) {
+    .footer-links {
+        justify-content: center;
+    }
+}

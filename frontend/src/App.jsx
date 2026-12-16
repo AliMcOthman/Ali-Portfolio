@@ -11,6 +11,10 @@ import ProtectedRoute from "./admin/components/ProtectedRoute.jsx";
 import './App.css';
 import Projects from "./admin/pages/Projects/Projects.jsx";
 import Skills from "./admin/pages/Skills/Skills.jsx";
+import Education from "./admin/pages/Education/Education.jsx";
+import Experience from "./admin/pages/Experience/Experience.jsx";
+import PersonalInfo from "./admin/pages/PersonalInfo/PersonalInfo.jsx";
+import Messages from "./admin/pages/Messages/Messages.jsx";
 
 function App() {
     return (
@@ -28,6 +32,11 @@ function App() {
                     <Route index element={<Dashboard />} />
                     <Route path="projects" element={<Projects />} />
                     <Route path="skills" element={<Skills />} />
+                    <Route path="education" element={<Education />} />
+                    <Route path="experience" element={<Experience />} />
+                    <Route path="personal-info" element={<PersonalInfo />} />
+                    <Route path="messages" element={<Messages />} />
+
                 </Route>
             </Route>
 

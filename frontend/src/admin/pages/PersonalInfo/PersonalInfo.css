@@ -1,0 +1,313 @@
+
+.admin-personal-info-page {
+    width: 100%;
+    padding: 10px 0;
+    color: #e2e8f0;
+}
+
+.admin-personal-info-header {
+    margin-bottom: 30px;
+}
+
+.admin-personal-info-header h1 {
+    margin: 0 0 8px;
+    color: #e2e8f0;
+    font-size: 28px;
+}
+
+.admin-personal-info-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.admin-personal-info-page .success-message {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.personal-info-form,
+.personal-info-upload-section {
+    background: #0f172a;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+}
+
+.personal-info-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.personal-info-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.personal-info-form .form-group:last-of-type {
+    grid-column: 1 / -1;
+}
+
+.personal-info-form label {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.personal-info-form input,
+.personal-info-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.personal-info-form input::placeholder,
+.personal-info-form textarea::placeholder {
+    color: #64748b;
+}
+
+.personal-info-form input:focus,
+.personal-info-form textarea:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.personal-info-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.save-personal-info-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 12px 22px;
+    background: #0891b2;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.save-personal-info-btn:hover {
+    background: #0e7490;
+}
+
+.personal-info-upload-section h2 {
+    margin: 0 0 20px;
+    color: #e2e8f0;
+    font-size: 20px;
+}
+
+.current-profile-image {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 20px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.personal-info-upload-section form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.personal-info-upload-section input[type="file"] {
+    max-width: 100%;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.personal-info-upload-section input[type="file"]::file-selector-button {
+    padding: 9px 14px;
+    margin-right: 10px;
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.personal-info-upload-section button {
+    padding: 11px 18px;
+    background: #0891b2;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.personal-info-upload-section button:hover {
+    background: #0e7490;
+}
+
+.personal-info-upload-section a {
+    color: #22d3ee;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.personal-info-upload-section a:hover {
+    color: #67e8f9;
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .personal-info-form {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-info-form .form-group:last-of-type,
+    .save-personal-info-btn {
+        grid-column: auto;
+    }
+
+    .personal-info-form,
+    .personal-info-upload-section {
+        padding: 20px;
+    }
+
+    .personal-info-upload-section form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .personal-info-upload-section button {
+        width: 100%;
+    }
+}
+
+.personal-info-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+
+.personal-info-form {
+    min-width: 0;
+}
+
+.personal-info-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.personal-info-sidebar .personal-info-upload-section {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.personal-info-sidebar .current-profile-image {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.personal-info-sidebar .personal-info-upload-section form {
+    align-items: stretch;
+    flex-direction: column;
+}
+
+.personal-info-sidebar .personal-info-upload-section input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.personal-info-sidebar .personal-info-upload-section button {
+    width: 100%;
+}
+
+.no-profile-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    color: #94a3b8;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 12px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.current-cv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 9px;
+}
+
+.current-cv-label {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.current-cv a {
+    color: #22d3ee;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.current-cv a:hover {
+    color: #67e8f9;
+    text-decoration: underline;
+}
+
+.no-cv-message {
+    margin: 0 0 20px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .personal-info-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-info-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .personal-info-sidebar {
+        grid-template-columns: 1fr;
+    }
+}
