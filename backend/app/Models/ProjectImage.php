@@ -10,8 +10,9 @@ class ProjectImage extends Model
     protected $fillable = [
         'project_id',
         'image_path',
-        'sort_order'
+        'sort_order',
     ];
+
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);

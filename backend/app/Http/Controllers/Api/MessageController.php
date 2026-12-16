@@ -25,7 +25,6 @@ class MessageController extends Controller
         ], 201);
     }
 
-
     public function adminIndex()
     {
         $messages = Message::orderByDesc('created_at')->get();
@@ -53,5 +52,4 @@ class MessageController extends Controller
             'message' => 'Message deleted successfully.',
         ]);
     }
-
 }

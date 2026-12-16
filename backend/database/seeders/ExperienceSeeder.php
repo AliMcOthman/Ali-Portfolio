@@ -22,7 +22,6 @@ class ExperienceSeeder extends Seeder
             ],
         ];
 
-
         foreach ($experiences as $experience) {
             Experience::updateOrCreate(
                 [

@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Validation\Rule;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ProjectController extends Controller
 {
@@ -17,11 +17,11 @@ class ProjectController extends Controller
             ->get()
             ->map(function ($project) {
                 $project->image_url = $project->image
-                    ? asset('storage/' . $project->image)
+                    ? asset('storage/'.$project->image)
                     : null;
 
                 $project->images->each(function ($image) {
-                    $image->image_url = asset('storage/' . $image->image_path);
+                    $image->image_url = asset('storage/'.$image->image_path);
                 });
 
                 return $project;
@@ -48,10 +48,9 @@ class ProjectController extends Controller
 
         return response()->json([
             'message' => 'Image uploaded successfully.',
-            'image_url' => asset('storage/' . $path),
+            'image_url' => asset('storage/'.$path),
         ]);
     }
-
 
     public function adminIndex()
     {
@@ -60,11 +59,11 @@ class ProjectController extends Controller
             ->get()
             ->map(function ($project) {
                 $project->image_url = $project->image
-                    ? asset('storage/' . $project->image)
+                    ? asset('storage/'.$project->image)
                     : null;
 
                 $project->images->each(function ($image) {
-                    $image->image_url = asset('storage/' . $image->image_path);
+                    $image->image_url = asset('storage/'.$image->image_path);
                 });
 
                 return $project;
@@ -72,7 +71,6 @@ class ProjectController extends Controller
 
         return response()->json($projects);
     }
-
 
     public function destroy(Request $request, Project $project)
     {
@@ -113,10 +111,9 @@ class ProjectController extends Controller
         return response()->json([
             'message' => 'Project created successfully.',
             'project' => $project,
-        ],201);
+        ], 201);
 
     }
-
 
     public function update(Request $request, Project $project)
     {
@@ -146,7 +143,4 @@ class ProjectController extends Controller
             'project' => $project->fresh(),
         ]);
     }
-
-
-
 }

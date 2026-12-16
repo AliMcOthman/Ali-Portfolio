@@ -1,13 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EducationController;
 use App\Http\Controllers\Api\ExperienceController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\PersonalInfoController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\SkillController;
-use App\Http\Controllers\Api\DashboardController;
-use App\Http\Controllers\Api\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -35,7 +35,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
-
     // Admin Projects
     Route::post('/projects/{project}/image', [ProjectController::class, 'uploadImage']);
 
@@ -47,7 +46,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::put('/admin/projects/{project}', [ProjectController::class, 'update']);
 
-
     // Admin Skills
     Route::get('/admin/skills', [SkillController::class, 'adminIndex']);
 
@@ -57,7 +55,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::delete('/admin/skills/{skill}', [SkillController::class, 'destroy']);
 
-
     // Admin Education
     Route::get('/admin/education', [EducationController::class, 'adminIndex']);
 
@@ -66,7 +63,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::put('/admin/education/{education}', [EducationController::class, 'update']);
 
     Route::delete('/admin/education/{education}', [EducationController::class, 'destroy']);
-
 
     // Admin Experiences
     Route::get('/admin/experiences', [ExperienceController::class, 'adminIndex']);
