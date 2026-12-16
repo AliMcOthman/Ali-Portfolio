@@ -64,4 +64,6 @@ jobs:
         run: vendor/bin/pint --test
 
       - name: Run Laravel tests
+        env:
+          APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         run: php artisan test
