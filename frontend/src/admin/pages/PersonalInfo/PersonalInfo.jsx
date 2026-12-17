@@ -115,7 +115,7 @@ function PersonalInfo() {
 
             setPersonalInfo((prev) => ({
                 ...prev,
-                profile_image: result.profile_image_url,
+                profile_image: result.profile_image,
             }));
 
             setProfileImage(null);
