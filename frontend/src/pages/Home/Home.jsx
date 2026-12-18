@@ -242,7 +242,7 @@ function Home() {
                             />
 
                             <div className="hero-image-caption">
-                                <span className="caption-icon">âŒ˜</span>
+                                <span className="caption-icon">⌘</span>
 
                                 <div>
                                     <small>Focused on</small>
