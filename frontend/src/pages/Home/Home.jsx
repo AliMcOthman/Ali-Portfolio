@@ -183,7 +183,7 @@ function Home() {
 
                         <div className="hero-actions">
                             <a href="#projects" className="button button-primary">
-                                Explore My Work <span>â†—</span>
+                                Explore My Work <span>↗</span>
                             </a>
 
                             <a href="#contact" className="button button-outline">
@@ -198,7 +198,7 @@ function Home() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Download CV â†“
+                                    Download CV →
                                 </a>
                             )}
                         </div>
@@ -211,7 +211,7 @@ function Home() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        GitHub â†—
+                                        GitHub ↗
                                     </a>
                                 )}
 
@@ -221,7 +221,7 @@ function Home() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        LinkedIn â†—
+                                        LinkedIn ↗
                                     </a>
                                 )}
                             </div>
@@ -360,7 +360,7 @@ function Home() {
                     <div className="education-grid">
                         {education.map((item) => (
                             <article key={item.id} className="education-card">
-                                <div className="education-icon">ðŸŽ“</div>
+                                <div className="education-icon">🎓</div>
 
                                 <div>
                                     <h3>{item.degree}</h3>
@@ -692,7 +692,7 @@ function Home() {
                     </a>
 
                     <p>
-                        Â© {new Date().getFullYear()} {personalInfo?.name || 'Ali Al-Ali'}.
+                        © {new Date().getFullYear()} {personalInfo?.name || 'Ali Al-Ali'}.
                         All rights reserved.
                     </p>
 
