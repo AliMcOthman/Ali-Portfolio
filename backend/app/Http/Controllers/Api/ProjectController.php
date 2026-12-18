@@ -14,82 +14,42 @@ class ProjectController extends Controller
     {
         $projects = Project::with('images')
             ->orderByDesc('project_date')
-            ->get()
-            ->map(function ($project) {
-                $project->image_url = $project->image
-                    ? asset('storage/'.$project->image)
-                    : null;
+            ->get();
 
-                $project->images->each(function ($image) {
-                    $image->image_url = asset('storage/'.$image->image_path);
-                });
+        $projects->each(function ($project) {
+            $project->image_url = $project->image
+                ? Storage::disk('public')->url($project->image)
+                : null;
 
-                return $project;
+            $project->images->each(function ($image) {
+                $image->image_url = Storage::disk('public')->url(
+                    $image->image_path
+                );
             });
+        });
 
         return response()->json($projects);
-    }
-
-    public function uploadImage(Request $request, Project $project)
-    {
-        $validated = $request->validate([
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
-        ]);
-
-        $path = $validated['image']->store('projects', 'public');
-
-        if ($project->image) {
-            Storage::disk('public')->delete($project->image);
-        }
-
-        $project->update([
-            'image' => $path,
-        ]);
-
-        return response()->json([
-            'message' => 'Image uploaded successfully.',
-            'image_url' => asset('storage/'.$path),
-        ]);
     }
 
     public function adminIndex()
     {
         $projects = Project::with('images')
             ->orderByDesc('project_date')
-            ->get()
-            ->map(function ($project) {
-                $project->image_url = $project->image
-                    ? asset('storage/'.$project->image)
-                    : null;
+            ->get();
 
-                $project->images->each(function ($image) {
-                    $image->image_url = asset('storage/'.$image->image_path);
-                });
+        $projects->each(function ($project) {
+            $project->image_url = $project->image
+                ? Storage::disk('public')->url($project->image)
+                : null;
 
-                return $project;
+            $project->images->each(function ($image) {
+                $image->image_url = Storage::disk('public')->url(
+                    $image->image_path
+                );
             });
+        });
 
         return response()->json($projects);
-    }
-
-    public function destroy(Request $request, Project $project)
-    {
-        // Delete main image
-        if ($project->image) {
-            Storage::disk('public')->delete($project->image);
-        }
-
-        // Delete additional image files
-        foreach ($project->images as $image) {
-            Storage::disk('public')->delete($image->image_path);
-        }
-
-        // Delete project and related image records automatically
-        $project->delete();
-
-        return response()->json([
-            'message' => 'Project deleted successfully.',
-        ]);
     }
 
     public function store(Request $request)
@@ -99,11 +59,11 @@ class ProjectController extends Controller
             'slug' => 'required|string|max:255|unique:projects,slug',
             'short_description' => 'required|string',
             'description' => 'nullable|string',
-            'github_url' => 'nullable|url',
-            'live_url' => 'nullable|url',
+            'github_url' => 'nullable|url|max:255',
+            'live_url' => 'nullable|url|max:255',
             'technologies' => 'nullable|string',
             'project_date' => 'nullable|date',
-            'is_featured' => 'boolean',
+            'is_featured' => 'sometimes|boolean',
         ]);
 
         $project = Project::create($validated);
@@ -112,35 +72,72 @@ class ProjectController extends Controller
             'message' => 'Project created successfully.',
             'project' => $project,
         ], 201);
-
     }
 
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-
             'slug' => [
                 'required',
                 'string',
                 'max:255',
                 Rule::unique('projects', 'slug')->ignore($project->id),
             ],
-
             'short_description' => 'required|string',
             'description' => 'nullable|string',
-            'github_url' => 'nullable|url',
-            'live_url' => 'nullable|url',
+            'github_url' => 'nullable|url|max:255',
+            'live_url' => 'nullable|url|max:255',
             'technologies' => 'nullable|string',
             'project_date' => 'nullable|date',
-            'is_featured' => 'required|boolean',
+            'is_featured' => 'sometimes|boolean',
         ]);
 
         $project->update($validated);
 
         return response()->json([
             'message' => 'Project updated successfully.',
-            'project' => $project->fresh(),
+            'project' => $project,
+        ]);
+    }
+
+    public function uploadImage(Request $request, Project $project)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
+        ]);
+
+        if ($project->image) {
+            Storage::disk('public')->delete($project->image);
+        }
+
+        $path = $request->file('image')->store('projects', 'public');
+
+        $project->update([
+            'image' => $path,
+        ]);
+
+        return response()->json([
+            'message' => 'Project image uploaded successfully.',
+            'image' => $path,
+            'image_url' => Storage::disk('public')->url($path),
+        ]);
+    }
+
+    public function destroy(Project $project)
+    {
+        if ($project->image) {
+            Storage::disk('public')->delete($project->image);
+        }
+
+        foreach ($project->images as $image) {
+            Storage::disk('public')->delete($image->image_path);
+        }
+
+        $project->delete();
+
+        return response()->json([
+            'message' => 'Project deleted successfully.',
         ]);
     }
 }
