@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 import {
@@ -167,7 +166,9 @@ function PersonalInfo() {
             return path;
         }
 
-        return `/storage/${path}`;
+        const storageBaseUrl = import.meta.env.VITE_STORAGE_URL || '';
+
+        return `${storageBaseUrl}/storage/${path.replace(/^\/+/, '')}`;
     };
 
     if (loading) {

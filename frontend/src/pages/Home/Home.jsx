@@ -41,6 +41,18 @@ function Home() {
     const [contactError, setContactError] = useState('');
     const [contactErrors, setContactErrors] = useState({});
 
+    const fileUrl = (path) => {
+        if (!path) return '';
+
+        if (path.startsWith('http')) {
+            return path;
+        }
+
+        const storageBaseUrl = import.meta.env.VITE_STORAGE_URL || '';
+
+        return `${storageBaseUrl}/storage/${path.replace(/^\/+/, '')}`;
+    };
+
     useEffect(() => {
         Promise.all([
             apiGet('personal-info'),
@@ -169,10 +181,9 @@ function Home() {
                             </div>
                         )}
 
-
                         <div className="hero-actions">
                             <a href="#projects" className="button button-primary">
-                                Explore My Work <span>↗</span>
+                                Explore My Work <span>â†—</span>
                             </a>
 
                             <a href="#contact" className="button button-outline">
@@ -181,21 +192,16 @@ function Home() {
 
                             {personalInfo?.cv_url && (
                                 <a
-                                    href={
-                                        personalInfo.cv_url.startsWith('http')
-                                            ? personalInfo.cv_url
-                                            : `/storage/${personalInfo.cv_url}`
-                                    }
+                                    href={fileUrl(personalInfo.cv_url)}
                                     className="button button-outline"
                                     download
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Download CV ↓
+                                    Download CV â†“
                                 </a>
                             )}
                         </div>
-
 
                         {(personalInfo?.github_url || personalInfo?.linkedin_url) && (
                             <div className="hero-socials">
@@ -205,7 +211,7 @@ function Home() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        GitHub ↗
+                                        GitHub â†—
                                     </a>
                                 )}
 
@@ -215,7 +221,7 @@ function Home() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        LinkedIn ↗
+                                        LinkedIn â†—
                                     </a>
                                 )}
                             </div>
@@ -226,21 +232,17 @@ function Home() {
                         <div className="hero-image-glow"></div>
 
                         <div className="hero-image-card">
-
                             <img
                                 src={
                                     personalInfo?.profile_image
-                                        ? personalInfo.profile_image.startsWith('http')
-                                            ? personalInfo.profile_image
-                                            : `/storage/${personalInfo.profile_image}`
+                                        ? fileUrl(personalInfo.profile_image)
                                         : '/images/profile.jpg'
                                 }
                                 alt={personalInfo?.name || 'Profile'}
                             />
 
-
                             <div className="hero-image-caption">
-                                <span className="caption-icon">⌘</span>
+                                <span className="caption-icon">âŒ˜</span>
 
                                 <div>
                                     <small>Focused on</small>
@@ -310,7 +312,7 @@ function Home() {
                                             year: 'numeric',
                                         })
                                         : ''}
-                                    {' — '}
+                                    {' â€” '}
                                     {experience.is_current
                                         ? 'Present'
                                         : experience.end_date
@@ -358,7 +360,7 @@ function Home() {
                     <div className="education-grid">
                         {education.map((item) => (
                             <article key={item.id} className="education-card">
-                                <div className="education-icon">🎓</div>
+                                <div className="education-icon">ðŸŽ“</div>
 
                                 <div>
                                     <h3>{item.degree}</h3>
@@ -371,7 +373,7 @@ function Home() {
                                     <strong>{item.institution}</strong>
 
                                     {item.location && (
-                                        <span> · {item.location}</span>
+                                        <span> Â· {item.location}</span>
                                     )}
                                 </div>
 
@@ -379,7 +381,7 @@ function Home() {
                                     {item.start_date
                                         ? new Date(item.start_date).getFullYear()
                                         : ''}
-                                    {item.start_date && ' — '}
+                                    {item.start_date && ' â€” '}
                                     {item.end_date
                                         ? new Date(item.end_date).getFullYear()
                                         : 'Present'}
@@ -427,7 +429,7 @@ function Home() {
                                 <div className="project-content">
                                     <div className="project-label">
                                         <span>Featured Project</span>
-                                        <span className="project-arrow">↗</span>
+                                        <span className="project-arrow">â†—</span>
                                     </div>
 
                                     <Link to={`/projects/${project.slug}`}>
@@ -454,7 +456,7 @@ function Home() {
 
                                     <div className="project-footer">
                                         <Link to={`/projects/${project.slug}`}>
-                                            View Project →
+                                            View Project â†’
                                         </Link>
 
                                         {project.github_url && (
@@ -463,7 +465,7 @@ function Home() {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
-                                                GitHub ↗
+                                                GitHub â†—
                                             </a>
                                         )}
                                     </div>
@@ -498,7 +500,7 @@ function Home() {
                                     setContactErrors({});
                                 }}
                             >
-                                Let's Talk →
+                                Let's Talk â†’
                             </button>
 
                             {contactSuccess && (
@@ -515,7 +517,7 @@ function Home() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            GitHub ↗
+                                            GitHub â†—
                                         </a>
                                     )}
 
@@ -525,7 +527,7 @@ function Home() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            LinkedIn ↗
+                                            LinkedIn â†—
                                         </a>
                                     )}
                                 </div>
@@ -564,7 +566,7 @@ function Home() {
                                     disabled={contactLoading}
                                     aria-label="Close contact form"
                                 >
-                                    ×
+                                    Ã—
                                 </button>
                             </div>
 
@@ -670,7 +672,7 @@ function Home() {
                                 >
                                     {contactLoading
                                         ? 'Sending...'
-                                        : 'Send Message →'}
+                                        : 'Send Message â†’'}
                                 </button>
 
                                 <p className="contact-form-note">
@@ -690,14 +692,12 @@ function Home() {
                     </a>
 
                     <p>
-                        © {new Date().getFullYear()} {personalInfo?.name || 'Ali Al-Ali'}.
+                        Â© {new Date().getFullYear()} {personalInfo?.name || 'Ali Al-Ali'}.
                         All rights reserved.
                     </p>
 
                     <div className="footer-links">
-                        <a href="#home">Back to top ↑</a>
-
-
+                        <a href="#home">Back to top â†‘</a>
                     </div>
                 </PageContainer>
             </footer>
